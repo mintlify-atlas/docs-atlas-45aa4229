@@ -10,12 +10,12 @@
   "navbar": {
     "primary": {
       "type": "github",
-      "href": "https://github.com/k0d13/enhanced-ms"
+      "href": "https://github.com/apteryxxyz/enhanced-ms"
     }
   },
   "footer": {
     "socials": {
-      "github": "https://github.com/k0d13/enhanced-ms"
+      "github": "https://github.com/apteryxxyz/enhanced-ms"
     }
   },
   "navigation": {
@@ -60,6 +60,13 @@
               "api/create-ms",
               "api/format-milliseconds",
               "api/parse-duration"
+            ]
+          },
+          {
+            "group": "Helper Functions",
+            "pages": [
+              "api/get-language",
+              "api/parse-milliseconds"
             ]
           },
           {

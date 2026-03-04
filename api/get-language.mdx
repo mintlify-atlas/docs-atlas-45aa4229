@@ -1,0 +1,113 @@
+---
+title: getLanguage()
+description: Get a Language object for formatting and parsing with specific locales
+---
+
+The `getLanguage()` function retrieves or creates a `Language` object that can be used with the lower-level formatting and parsing functions.
+
+## Import
+
+```typescript
+import { getLanguage } from 'enhanced-ms';
+```
+
+## Signature
+
+```typescript
+function getLanguage(
+  locale: Locale | LanguageDefinition
+): Language
+```
+
+<ParamField path="locale" type="Locale | LanguageDefinition" required>
+  Either a locale string (e.g., `'en'`, `'de'`, `'ru'`) or a custom `LanguageDefinition` object.
+</ParamField>
+
+<ResponseField name="return" type="Language">
+  A `Language` object with parsing and formatting utilities
+</ResponseField>
+
+## Usage
+
+### Get a built-in language
+
+```typescript
+import { getLanguage } from 'enhanced-ms';
+
+const english = getLanguage('en');
+const german = getLanguage('de');
+const russian = getLanguage('ru');
+```
+
+### Use with formatting functions
+
+The `Language` object is primarily used with [`formatMilliseconds()`](/api/format-milliseconds) and [`parseDuration()`](/api/parse-duration):
+
+```typescript
+import { formatMilliseconds, getLanguage } from 'enhanced-ms';
+
+const spanish = getLanguage('es');
+formatMilliseconds(90061000, spanish)
+// Returns: "1 día 1 hora 1 minuto 1 segundo"
+```
+
+### Use with custom language definitions
+
+You can pass a custom language definition directly:
+
+```typescript
+import { getLanguage } from 'enhanced-ms';
+
+const customLanguage = getLanguage({
+  decimal: '.',
+  and: 'and',
+  units: {
+    // ... unit definitions
+  }
+});
+```
+
+## Language caching
+
+The function uses an internal cache to avoid recreating language objects. When you call `getLanguage()` with the same locale multiple times, it returns the cached `Language` object:
+
+```typescript
+const lang1 = getLanguage('en');
+const lang2 = getLanguage('en');
+// lang1 === lang2 (same object reference)
+```
+
+This means you can call `getLanguage()` without performance penalties.
+
+## Available locales
+
+The following locale keys are supported:
+
+- `'en'` - English
+- `'de'` - German
+- `'ru'` - Russian
+- `'mi'` - Māori
+- `'es'` - Spanish
+- `'nl'` - Dutch
+- `'it'` - Italian
+- `'fr'` - French
+- `'cs'` - Czech
+- `'pl'` - Polish
+- `'zh-CN'` - Chinese (Simplified)
+
+## When to use this function
+
+Use `getLanguage()` when:
+
+- Working with [`formatMilliseconds()`](/api/format-milliseconds) or [`parseDuration()`](/api/parse-duration) directly
+- You need explicit control over the language parameter
+- Building custom formatting utilities
+
+For most use cases, the higher-level [`createMs()`](/api/create-ms) function is more convenient as it creates a function with a pre-configured language.
+
+## See also
+
+- [formatMilliseconds()](/api/format-milliseconds) - Format milliseconds with a specific language
+- [parseDuration()](/api/parse-duration) - Parse duration strings with a specific language
+- [createMs()](/api/create-ms) - Create a custom ms instance with a default language
+- [Languages](/api/languages) - Available language definitions
