@@ -1,0 +1,103 @@
+{
+  "projectType": "sdk-library",
+  "projectName": "Enhanced MS",
+  "projectDescription": "Format and parse time durations with operators and localization",
+  "theme": "mint",
+  "primaryColor": "#3B82F6",
+  "lightColor": "#60A5FA",
+  "darkColor": "#2563EB",
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Documentation",
+        "groups": [
+          {
+            "group": "Getting Started",
+            "pages": [
+              "introduction",
+              "installation",
+              "quickstart"
+            ]
+          },
+          {
+            "group": "Core Concepts",
+            "pages": [
+              "concepts/formatting",
+              "concepts/parsing",
+              "concepts/localization"
+            ]
+          },
+          {
+            "group": "Guides",
+            "pages": [
+              "guides/format-options",
+              "guides/presets",
+              "guides/custom-language",
+              "guides/time-constants"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "API Reference",
+        "groups": [
+          {
+            "group": "Core API",
+            "pages": [
+              "api/ms",
+              "api/create-ms",
+              "api/format-milliseconds",
+              "api/parse-duration"
+            ]
+          },
+          {
+            "group": "Types & Constants",
+            "pages": [
+              "api/types",
+              "api/time-constants",
+              "api/languages"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Examples",
+        "groups": [
+          {
+            "group": "Use Cases",
+            "pages": [
+              "examples/basic-usage",
+              "examples/advanced-formatting",
+              "examples/localized-durations",
+              "examples/migration-from-ms"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "keyFeatures": [
+    "Convert milliseconds to human-readable duration strings",
+    "Parse duration strings back to milliseconds",
+    "Support for multiple duration units in single operation",
+    "Built-in localization with 11+ languages",
+    "Customizable formatting options and presets",
+    "TypeScript support with full type definitions",
+    "Drop-in replacement for the popular 'ms' package"
+  ],
+  "publicApiSurface": [
+    "ms(milliseconds: number): string | null",
+    "ms(milliseconds: number, options: FormatOptions): string | null",
+    "ms(milliseconds: number, preset: FormatOptionsPreset): string | null",
+    "ms(duration: string): number",
+    "createMs(options?: CreateMsOptions): Ms",
+    "formatMilliseconds(milliseconds: number, language?: Language, options?: FormatOptions): string | null",
+    "parseDuration(duration: string, language?: Language): number",
+    "parseMilliseconds(milliseconds: number, includedUnits?: ParseUnit[]): ParsedTime",
+    "parseUnits(units: string[]): ParseUnit[]",
+    "getLanguage(locale: Locale | LanguageDefinition): Language",
+    "languages (object with locale keys: en, de, ru, mi, es, nl, it, fr, cs, pl, zh-CN)",
+    "Time (constants: Nanosecond, Microsecond, Millisecond, Second, Minute, Hour, Day, Week, Month, Year, Decade, Century, Millennium)",
+    "units (object with unit keys and millisecond values)"
+  ]
+}
