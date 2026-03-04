@@ -1,0 +1,225 @@
+---
+title: Time constants
+description: Pre-defined time constants for common durations in milliseconds
+---
+
+Enhanced MS exports time constants that represent common durations in milliseconds. These constants are useful for calculations and comparisons.
+
+## Time
+
+An object containing time unit constants in PascalCase.
+
+```typescript
+const Time = {
+  Nanosecond: 0.000_001,
+  Microsecond: 0.001,
+  Millisecond: 1,
+  Second: 1_000,
+  Minute: 60_000,
+  Hour: 3_600_000,
+  Day: 86_400_000,
+  Week: 604_800_000,
+  Month: 2_628_000_000,
+  Year: 31_536_000_000,
+  Decade: 315_360_000_000,
+  Century: 3_153_600_000_000,
+  Millennium: 31_536_000_000_000,
+} as const;
+```
+
+### Properties
+
+<ParamField path="Nanosecond" type="number" default={0.000_001}>
+  One nanosecond in milliseconds.
+</ParamField>
+
+<ParamField path="Microsecond" type="number" default={0.001}>
+  One microsecond in milliseconds.
+</ParamField>
+
+<ParamField path="Millisecond" type="number" default={1}>
+  One millisecond.
+</ParamField>
+
+<ParamField path="Second" type="number" default={1_000}>
+  One second (1,000 milliseconds).
+</ParamField>
+
+<ParamField path="Minute" type="number" default={60_000}>
+  One minute (60,000 milliseconds).
+</ParamField>
+
+<ParamField path="Hour" type="number" default={3_600_000}>
+  One hour (3,600,000 milliseconds).
+</ParamField>
+
+<ParamField path="Day" type="number" default={86_400_000}>
+  One day (86,400,000 milliseconds). Based on 24 hours.
+</ParamField>
+
+<ParamField path="Week" type="number" default={604_800_000}>
+  One week (604,800,000 milliseconds). Based on 7 days.
+</ParamField>
+
+<ParamField path="Month" type="number" default={2_628_000_000}>
+  One month (2,628,000,000 milliseconds). Based on 28 days as a standard month length.
+</ParamField>
+
+<ParamField path="Year" type="number" default={31_536_000_000}>
+  One year (31,536,000,000 milliseconds). Based on 365 days.
+</ParamField>
+
+<ParamField path="Decade" type="number" default={315_360_000_000}>
+  One decade (315,360,000,000 milliseconds). Based on 10 years.
+</ParamField>
+
+<ParamField path="Century" type="number" default={3_153_600_000_000}>
+  One century (3,153,600,000,000 milliseconds). Based on 100 years.
+</ParamField>
+
+<ParamField path="Millennium" type="number" default={31_536_000_000_000}>
+  One millennium (31,536,000,000,000 milliseconds). Based on 1,000 years.
+</ParamField>
+
+### Usage
+
+```typescript
+import { Time } from 'enhanced-ms';
+
+// Calculate 3 days from now
+const threeDaysLater = Date.now() + (3 * Time.Day);
+
+// Check if a duration is longer than a week
+const duration = 1000000000;
+if (duration > Time.Week) {
+  console.log('More than a week');
+}
+
+// Set a timeout for 5 minutes
+setTimeout(() => {
+  console.log('5 minutes passed');
+}, 5 * Time.Minute);
+```
+
+## units
+
+An object containing time unit constants in camelCase. This is functionally identical to `Time` but uses lowercase naming.
+
+```typescript
+const units = {
+  nanosecond: 0.000_001,
+  microsecond: 0.001,
+  millisecond: 1,
+  second: 1_000,
+  minute: 60_000,
+  hour: 3_600_000,
+  day: 86_400_000,
+  week: 604_800_000,
+  month: 2_628_000_000,
+  year: 31_536_000_000,
+  decade: 315_360_000_000,
+  century: 3_153_600_000_000,
+  millennium: 31_536_000_000_000,
+} as const;
+```
+
+### Properties
+
+<ParamField path="nanosecond" type="number" default={0.000_001}>
+  One nanosecond in milliseconds.
+</ParamField>
+
+<ParamField path="microsecond" type="number" default={0.001}>
+  One microsecond in milliseconds.
+</ParamField>
+
+<ParamField path="millisecond" type="number" default={1}>
+  One millisecond.
+</ParamField>
+
+<ParamField path="second" type="number" default={1_000}>
+  One second (1,000 milliseconds).
+</ParamField>
+
+<ParamField path="minute" type="number" default={60_000}>
+  One minute (60,000 milliseconds).
+</ParamField>
+
+<ParamField path="hour" type="number" default={3_600_000}>
+  One hour (3,600,000 milliseconds).
+</ParamField>
+
+<ParamField path="day" type="number" default={86_400_000}>
+  One day (86,400,000 milliseconds). Based on 24 hours.
+</ParamField>
+
+<ParamField path="week" type="number" default={604_800_000}>
+  One week (604,800,000 milliseconds). Based on 7 days.
+</ParamField>
+
+<ParamField path="month" type="number" default={2_628_000_000}>
+  One month (2,628,000,000 milliseconds). Based on 28 days as a standard month length.
+</ParamField>
+
+<ParamField path="year" type="number" default={31_536_000_000}>
+  One year (31,536,000,000 milliseconds). Based on 365 days.
+</ParamField>
+
+<ParamField path="decade" type="number" default={315_360_000_000}>
+  One decade (315,360,000,000 milliseconds). Based on 10 years.
+</ParamField>
+
+<ParamField path="century" type="number" default={3_153_600_000_000}>
+  One century (3,153,600,000,000 milliseconds). Based on 100 years.
+</ParamField>
+
+<ParamField path="millennium" type="number" default={31_536_000_000_000}>
+  One millennium (31,536,000,000,000 milliseconds). Based on 1,000 years.
+</ParamField>
+
+### Usage
+
+```typescript
+import { units } from 'enhanced-ms';
+
+// Calculate expiration time
+const expiresAt = Date.now() + (30 * units.day);
+
+// Convert hours to milliseconds
+const workDay = 8 * units.hour; // 28,800,000 ms
+
+// Check duration
+if (elapsed > units.minute) {
+  console.log('Over a minute');
+}
+```
+
+## Unit type
+
+A union type of all available unit keys.
+
+```typescript
+type Unit = 'nanosecond' | 'microsecond' | 'millisecond' | 'second' | 
+            'minute' | 'hour' | 'day' | 'week' | 'month' | 
+            'year' | 'decade' | 'century' | 'millennium';
+```
+
+This type is useful when you need to reference unit names programmatically.
+
+### Usage
+
+```typescript
+import { units, type Unit } from 'enhanced-ms';
+
+function getDuration(amount: number, unit: Unit): number {
+  return amount * units[unit];
+}
+
+const twoWeeks = getDuration(2, 'week'); // 1,209,600,000 ms
+```
+
+## Notes
+
+- **Month duration**: The `Month` constant uses 28 days as the standard length to avoid ambiguity between different month lengths.
+- **Year duration**: The `Year` constant uses 365 days and does not account for leap years.
+- **Precision**: Sub-millisecond units (`Nanosecond` and `Microsecond`) are represented as decimal values since JavaScript's native time functions work in milliseconds.

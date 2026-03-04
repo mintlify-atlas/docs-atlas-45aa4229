@@ -1,0 +1,265 @@
+---
+title: Types
+description: TypeScript type definitions exported by Enhanced MS
+---
+
+Enhanced MS exports several TypeScript types and interfaces for use in your code.
+
+## Ms
+
+The main function interface that formats and parses durations.
+
+```typescript
+interface Ms {
+  (milliseconds: number): string | null;
+  (milliseconds: number, options: FormatOptions): string | null;
+  (milliseconds: number, preset: FormatOptionsPreset): string | null;
+  (duration: string): number;
+}
+```
+
+### Format overloads
+
+When you pass a number, the function formats milliseconds to a human-readable string:
+
+```typescript
+ms(90061) // "1 minute 30 seconds"
+ms(90061, { useAbbreviations: true }) // "1m 30s"
+ms(90061, 'short') // "1m 30s"
+```
+
+### Parse overload
+
+When you pass a string, the function parses a duration string into milliseconds:
+
+```typescript
+ms("1 minute 30 seconds") // 90061
+ms("1m 30s") // 90061
+```
+
+## CreateMsOptions
+
+Options for creating a custom ms instance with [`createMs()`](/api/create-ms).
+
+```typescript
+interface CreateMsOptions {
+  language?: keyof typeof languages | LanguageDefinition;
+  formatOptions?: FormatOptions | FormatOptionsPreset;
+}
+```
+
+<ParamField path="language" type="string | LanguageDefinition" default="'en'">
+  The language to use for formatting and parsing. Can be a language key (e.g., `'en'`, `'de'`, `'ru'`) or a custom language definition object.
+</ParamField>
+
+<ParamField path="formatOptions" type="FormatOptions | FormatOptionsPreset">
+  Default formatting options to use when formatting milliseconds. See [FormatOptions](#formatoptions) below.
+</ParamField>
+
+### Example
+
+```typescript
+import { createMs } from 'enhanced-ms';
+
+const ms = createMs({
+  language: 'de',
+  formatOptions: { useAbbreviations: true }
+});
+
+ms(90061) // "1m 30s" (in German)
+```
+
+## FormatOptions
+
+Options for customizing duration formatting.
+
+```typescript
+interface FormatOptions {
+  extends?: FormatOptionsPreset;
+  hideUnitNames?: boolean;
+  useAbbreviations?: boolean;
+  includeZero?: boolean;
+  includeMs?: boolean;
+  includeSubMs?: boolean;
+  includedUnits?: ParseUnit[];
+  unitLimit?: number;
+  unitSeparator?: string;
+  minimumDigits?: number;
+}
+```
+
+<ParamField path="extends" type="FormatOptionsPreset">
+  Extends a preset with the given options. See [Format presets](/guides/presets).
+</ParamField>
+
+<ParamField path="hideUnitNames" type="boolean" default={false}>
+  Hide unit names from the output. Used as part of the `colonNotation` preset.
+</ParamField>
+
+<ParamField path="useAbbreviations" type="boolean" default={false}>
+  Use abbreviations for unit names (e.g., "m" instead of "minute").
+</ParamField>
+
+<ParamField path="includeZero" type="boolean" default={false}>
+  Include units with the value 0 in the output. Used as part of the `colonNotation` preset.
+</ParamField>
+
+<ParamField path="includeMs" type="boolean" default={false}>
+  Include milliseconds in the output. Shorthand for adding `'millisecond'` to the `includedUnits` option.
+</ParamField>
+
+<ParamField path="includeSubMs" type="boolean" default={false}>
+  Include sub-millisecond units (microseconds and nanoseconds) in the output. Enabling this option automatically enables `includeMs`. Shorthand for adding `'microsecond'` and `'nanosecond'` to the `includedUnits` option.
+</ParamField>
+
+<ParamField path="includedUnits" type="ParseUnit[]" default={['year', 'day', 'hour', 'minute', 'second']}>
+  Which units should be included in the output. Valid units: `'year'`, `'day'`, `'hour'`, `'minute'`, `'second'`, `'millisecond'`, `'microsecond'`, `'nanosecond'`.
+</ParamField>
+
+<ParamField path="unitLimit" type="number" default={-1}>
+  The maximum number of units to include in the output. If set to `-1`, all units will be included.
+</ParamField>
+
+<ParamField path="unitSeparator" type="string" default={' '}>
+  The separator to use between units.
+</ParamField>
+
+<ParamField path="minimumDigits" type="number" default={0}>
+  The minimum number of digits for a unit. Will pad with leading zeroes. Used as part of the `colonNotation` preset.
+</ParamField>
+
+### Example
+
+```typescript
+ms(90061000, {
+  useAbbreviations: true,
+  unitLimit: 2
+}) // "1d 1h"
+
+ms(90061000, {
+  includeMs: true,
+  unitSeparator: ', '
+}) // "1 day, 1 hour, 1 minute, 1 second, 0 milliseconds"
+```
+
+## FormatOptionsPreset
+
+Pre-configured formatting presets.
+
+```typescript
+type FormatOptionsPreset = 'short' | 'fullPrecision' | 'colonNotation';
+```
+
+<ParamField path="short" type="preset">
+  Uses abbreviations and limits output to 2 units.
+  
+  **Example:** `1m 30s`
+</ParamField>
+
+<ParamField path="fullPrecision" type="preset">
+  Includes milliseconds, microseconds, and nanoseconds.
+  
+  **Example:** `10 seconds 100 milliseconds 100 microseconds 100 nanoseconds`
+</ParamField>
+
+<ParamField path="colonNotation" type="preset">
+  Uses colon-separated format without unit names, similar to digital clocks.
+  
+  **Example:** `01:30:45`
+</ParamField>
+
+### Example
+
+```typescript
+ms(90061, 'short') // "1m 30s"
+ms(90061, 'colonNotation') // "01:30"
+```
+
+## ParseUnit
+
+Valid unit types that can be used in formatting.
+
+```typescript
+type ParseUnit = 'year' | 'day' | 'hour' | 'minute' | 'second' | 'millisecond' | 'microsecond' | 'nanosecond';
+```
+
+These are the units you can include in the `includedUnits` option of [FormatOptions](#formatoptions).
+
+## LanguageDefinition
+
+Interface for defining custom language support.
+
+```typescript
+interface LanguageDefinition {
+  decimal: '.' | ',';
+  and?: string | ((words: string[]) => string[]);
+  units: Record<Unit, LanguageUnitDefinition>;
+}
+```
+
+<ParamField path="decimal" type="'.' | ','">
+  The decimal separator the language uses. For example, `'.'` for English, `','` for German.
+</ParamField>
+
+<ParamField path="and" type="string | ((words: string[]) => string[])">
+  The string or factory function to use for the "and" conjunction. For example, `'and'` for English, `'und'` for German.
+</ParamField>
+
+<ParamField path="units" type="Record<Unit, LanguageUnitDefinition>">
+  Definitions for each time unit in the language. See [LanguageUnitDefinition](#languageunitdefinition).
+</ParamField>
+
+### Example
+
+```typescript
+import { createMs } from 'enhanced-ms';
+
+const customLanguage = {
+  decimal: '.',
+  and: 'and',
+  units: {
+    second: {
+      name: (c) => c === 1 ? 'second' : 'seconds',
+      abbreviation: 's',
+      matches: ['second', 'seconds', 's']
+    },
+    // ... other units
+  }
+};
+
+const ms = createMs({ language: customLanguage });
+```
+
+## LanguageUnitDefinition
+
+Definition for a single time unit in a language.
+
+```typescript
+interface LanguageUnitDefinition {
+  name: string | ((count: number) => string);
+  abbreviation?: string | ((count: number) => string);
+  matches: Lowercase<string>[];
+}
+```
+
+<ParamField path="name" type="string | ((count: number) => string)">
+  The string or factory function to use for the unit name. For example, `'hour'` for English, or a function that returns `'hour'` or `'hours'` based on count.
+</ParamField>
+
+<ParamField path="abbreviation" type="string | ((count: number) => string)">
+  The string or factory function to use for the unit abbreviation. For example, `'h'` for English. Required if you want to use `useAbbreviations` option.
+</ParamField>
+
+<ParamField path="matches" type="Lowercase<string>[]">
+  A list of lowercase strings to use for matching units when parsing duration strings. For example, `['h', 'hr', 'hour', 'hours']` for English hours.
+</ParamField>
+
+### Example
+
+```typescript
+const minuteDefinition = {
+  name: (c) => c === 1 ? 'minute' : 'minutes',
+  abbreviation: 'm',
+  matches: ['minute', 'minutes', 'm', 'min']
+};
+```

@@ -1,0 +1,137 @@
+---
+title: createMs()
+description: Create a custom ms instance with default language and formatting options
+---
+
+The `createMs()` function creates a new instance of the ms function with custom default options. This is useful when you want to use a specific language or apply consistent formatting options throughout your application.
+
+## Import
+
+```typescript
+import { createMs } from 'enhanced-ms';
+```
+
+## Signature
+
+```typescript
+function createMs(options?: CreateMsOptions): Ms
+```
+
+<ParamField path="options" type="CreateMsOptions">
+  Configuration options for the ms instance
+  
+  <Expandable title="properties">
+    <ParamField path="language" type="keyof typeof languages | LanguageDefinition" default="'en'">
+      The language to use for formatting and parsing. Can be a language code (e.g., `'en'`, `'ru'`, `'de'`) or a custom language definition object.
+    </ParamField>
+    
+    <ParamField path="formatOptions" type="FormatOptions | FormatOptionsPreset">
+      Default formatting options to use. These options will be applied to all formatting operations unless overridden. See [FormatOptions](/api/types#formatoptions) for details.
+    </ParamField>
+  </Expandable>
+</ParamField>
+
+<ResponseField name="return" type="Ms">
+  A new function that formats and parses durations using the specified options as defaults
+</ResponseField>
+
+## Examples
+
+### Create with language
+
+```typescript
+import { createMs } from 'enhanced-ms';
+
+const ms = createMs({ language: 'en' });
+ms(90061000)
+// Returns: "1 day 1 hour 1 minute"
+
+const msRu = createMs({ language: 'ru' });
+msRu(90061000)
+// Returns: "1 день 1 час 1 минута"
+
+const msDe = createMs({ language: 'de' });
+msDe(90061000)
+// Returns: "1 Tag 1 Stunde 1 Minute"
+```
+
+### Create with default format options
+
+```typescript
+import { createMs } from 'enhanced-ms';
+
+const ms = createMs({
+  formatOptions: {
+    useAbbreviations: true,
+    unitLimit: 2
+  }
+});
+
+ms(90061000)
+// Returns: "1d 1h" (uses default options)
+
+ms(90061000, { unitLimit: 1 })
+// Returns: "1d" (overrides unitLimit)
+```
+
+### Create with preset
+
+```typescript
+import { createMs } from 'enhanced-ms';
+
+const ms = createMs({
+  formatOptions: 'short'
+});
+
+ms(90061000)
+// Returns: "1d 1h"
+```
+
+### Create with custom language definition
+
+```typescript
+import { createMs } from 'enhanced-ms';
+
+const customLanguage = {
+  decimal: '.',
+  units: {
+    year: {
+      name: 'year',
+      abbreviation: 'y',
+      matches: ['y', 'yr', 'year', 'years']
+    },
+    // ... define other units
+  }
+};
+
+const ms = createMs({ language: customLanguage });
+```
+
+## Type definition
+
+```typescript
+interface CreateMsOptions {
+  /**
+   * The language to use for formatting and parsing.
+   * @default 'en'
+   */
+  language?: keyof typeof languages | LanguageDefinition;
+
+  /**
+   * Default formatting options to use.
+   */
+  formatOptions?: FormatOptions | FormatOptionsPreset;
+}
+```
+
+## Notes
+
+- The default export of Enhanced MS is created using `createMs({ language: 'en' })`
+- Options passed to `createMs()` are used as defaults and can be overridden on each function call
+- The returned function has the same interface as the main `ms()` function
+
+## See also
+
+- [ms()](/api/ms) - The main ms function
+- [formatMilliseconds()](/api/format-milliseconds) - Format milliseconds directly
+- [parseDuration()](/api/parse-duration) - Parse duration strings directly

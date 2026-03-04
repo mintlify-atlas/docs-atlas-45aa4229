@@ -1,0 +1,68 @@
+---
+title: Installation
+description: Install Enhanced MS using your preferred package manager
+---
+
+# Installation
+
+You can install Enhanced MS using your preferred package manager.
+
+<CodeGroup>
+
+```bash npm
+npm install enhanced-ms
+```
+
+```bash pnpm
+pnpm add enhanced-ms
+```
+
+```bash yarn
+yarn add enhanced-ms
+```
+
+</CodeGroup>
+
+## Requirements
+
+Enhanced MS is compatible with:
+
+- Node.js 14 or higher
+- Modern browsers with ES2015+ support
+- TypeScript 4.5+ (optional, but recommended)
+
+## Package information
+
+<Note>
+The package supports both CommonJS and ES modules, so you can use it with `require()` or `import` depending on your project setup.
+</Note>
+
+## Verify installation
+
+After installation, you can verify it's working by importing the package:
+
+<CodeGroup>
+
+```typescript ES Modules
+import { ms } from 'enhanced-ms';
+
+console.log(ms(60000)); // "1 minute"
+```
+
+```javascript CommonJS
+const { ms } = require('enhanced-ms');
+
+console.log(ms(60000)); // "1 minute"
+```
+
+</CodeGroup>
+
+If the installation was successful, you should see `"1 minute"` printed to the console.
+
+## Next steps
+
+Now that you have Enhanced MS installed, you're ready to start using it in your project.
+
+<Card title="Quick start guide" icon="rocket" href="/quickstart">
+  Learn how to use Enhanced MS with practical examples
+</Card>
